@@ -161,18 +161,18 @@ export function LevelDetail({ level, t, lang }: { level: WIDALevel, t: any, lang
           transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.42, delay: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
         >
           {/* Supports Section */}
-          <div className="bg-surface-muted rounded-[var(--radius-card)] p-6 sm:p-8 border border-border/70">
+          <div className="family-support-panel family-support-panel--school rounded-[var(--radius-card)] p-6 sm:p-8">
             <div className="flex items-center gap-3 mb-6">
-              <div className={cn("p-2 rounded-[var(--radius-control)]", level.color)}>
-                <CheckCircle2 className={cn("w-5 h-5", level.accent)} aria-hidden="true" />
+              <div className="family-support-panel__icon p-2 rounded-[var(--radius-control)]">
+                <CheckCircle2 className="family-support-panel__symbol w-5 h-5" aria-hidden="true" />
               </div>
               <h4 className="text-base sm:text-lg">{t.supportsTitle}</h4>
             </div>
-            <Accordion type="multiple" className="border-t border-border/70 no-print">
+            <Accordion type="multiple" className="family-support-panel__accordion border-t no-print">
               {level.supports.map((support, idx) => (
-                <AccordionItem key={idx} value={`school-${idx}`} className="border-border/70">
+                <AccordionItem key={idx} value={`school-${idx}`} className="family-support-panel__item">
                   <AccordionTrigger className="gap-3 py-4 text-base font-semibold no-print:cursor-pointer hover:no-underline">
-                    <span className={cn("mt-0.5", level.accent)}>•</span>
+                    <span className="family-support-panel__bullet mt-0.5">•</span>
                     <span className="leading-snug">{support}</span>
                   </AccordionTrigger>
                   <AccordionContent className="pl-6 text-foreground/75 leading-relaxed">
@@ -192,18 +192,18 @@ export function LevelDetail({ level, t, lang }: { level: WIDALevel, t: any, lang
           </div>
 
           {/* Home Tips Section */}
-          <div className="bg-surface-muted rounded-[var(--radius-card)] p-6 sm:p-8 border border-border/70">
+          <div className="family-support-panel family-support-panel--home rounded-[var(--radius-card)] p-6 sm:p-8">
             <div className="flex items-center gap-3 mb-6">
-              <div className={cn("p-2 rounded-[var(--radius-control)]", level.color)}>
-                <HeartHandshake className={cn("w-5 h-5", level.accent)} aria-hidden="true" />
+              <div className="family-support-panel__icon p-2 rounded-[var(--radius-control)]">
+                <HeartHandshake className="family-support-panel__symbol w-5 h-5" aria-hidden="true" />
               </div>
               <h4 className="text-base sm:text-lg">{t.homeTipsTitle}</h4>
             </div>
-            <Accordion type="multiple" className="border-t border-border/70 no-print">
+            <Accordion type="multiple" className="family-support-panel__accordion border-t no-print">
               {level.homeTips.map((tip, idx) => (
-                <AccordionItem key={idx} value={`home-${idx}`} className="border-border/70">
+                <AccordionItem key={idx} value={`home-${idx}`} className="family-support-panel__item">
                   <AccordionTrigger className="gap-3 py-4 text-base font-semibold no-print:cursor-pointer hover:no-underline">
-                    <span className={cn("flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white", level.badge)}>{idx + 1}</span>
+                    <span className="family-support-panel__number flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white">{idx + 1}</span>
                     <span className="leading-snug">{tip}</span>
                   </AccordionTrigger>
                   <AccordionContent className="pl-9 text-foreground/75 leading-relaxed">

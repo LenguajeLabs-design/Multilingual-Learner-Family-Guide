@@ -8,7 +8,6 @@ import { ProgressSection } from "@/components/sections/ProgressSection";
 import { getLevels, TRANSLATIONS } from "@/data/wida-content";
 import { StartHereAccordion } from "@/components/sections/StartHereAccordion";
 import { motion } from "framer-motion";
-import { MousePointerClick } from "lucide-react";
 
 export default function Home() {
   const [lang, setLang] = useState("en");
@@ -40,19 +39,19 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground">
+    <div className="family-guide-shell min-h-screen flex flex-col text-foreground">
       <a href="#main-content" className="skip-link no-print">
         {t.skipToMain}
       </a>
       <Navbar lang={lang} setLang={setLang} onPrint={handlePrint} showPrint={selectedLevel !== undefined} t={t} />
       
-      <main id="main-content" tabIndex={-1} className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-14 flex flex-col gap-10 md:gap-14">
+      <main id="main-content" tabIndex={-1} className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-14 flex flex-col gap-10 md:gap-14">
         {/* Hero Section */}
-        <section className="text-center space-y-4 no-print">
+        <section className="family-guide-hero text-center space-y-5 no-print">
           <motion.h1 
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-3xl sm:text-4xl md:text-5xl text-balance max-w-4xl mx-auto"
+            className="family-guide-title text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-balance max-w-3xl mx-auto"
           >
             {t.appTitle}
           </motion.h1>
@@ -60,16 +59,16 @@ export default function Home() {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.08 }}
-            className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed text-balance"
+            className="family-guide-subtitle text-base sm:text-lg md:text-xl max-w-3xl mx-auto leading-relaxed text-balance"
           >
             {t.appSubtitle}
           </motion.p>
         </section>
 
         {/* Level Selector */}
-        <section className="no-print w-full max-w-4xl mx-auto">
-          <div className="text-center mb-6">
-            <h2 id="level-selector-label" className="text-lg sm:text-xl">{t.selectLevel}</h2>
+        <section className="no-print w-full max-w-7xl mx-auto">
+          <div className="text-left mb-5 sm:mb-6">
+            <h2 id="level-selector-label" className="text-xl sm:text-2xl">{t.selectLevel}</h2>
             <p className="mt-2 text-sm sm:text-base text-muted-foreground text-balance">{t.selectLevelHelp}</p>
           </div>
           <LevelSelector 
@@ -98,10 +97,7 @@ export default function Home() {
             </div>
           </>
         ) : (
-          <div className="no-print max-w-2xl w-full mx-auto rounded-[var(--radius-card)] border border-dashed border-border bg-card/70 px-5 py-6 text-center">
-            <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-primary/[0.07] text-primary">
-              <MousePointerClick className="h-5 w-5" aria-hidden="true" />
-            </div>
+          <div className="family-empty-state no-print max-w-7xl w-full mx-auto rounded-[var(--radius-card)] border border-dashed border-border px-5 py-6 text-center">
             <p className="text-sm sm:text-base text-muted-foreground">{t.selectLevelEmpty}</p>
           </div>
         )}

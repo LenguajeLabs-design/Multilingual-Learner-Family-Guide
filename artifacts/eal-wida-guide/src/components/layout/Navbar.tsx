@@ -17,14 +17,14 @@ export function Navbar({
   t = TRANSLATIONS.en,
 }: NavbarProps) {
   return (
-    <header className="w-full bg-card/90 backdrop-blur-xl border-b border-border/80 px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between no-print sticky top-0 z-50 transition-colors">
-      <div className="flex items-center gap-3">
+    <header className="w-full bg-card/90 backdrop-blur-xl border-b border-border/80 px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between no-print sticky top-0 z-50 transition-colors">
+      <div className="flex items-center gap-3 min-w-0">
         <img
-          src={`${import.meta.env.BASE_URL}logo-icon.svg`}
-          alt="My Multilingual Family"
-          className="w-10 h-10 rounded-[var(--radius-control)] [box-shadow:var(--shadow-control)] flex-shrink-0"
+          src={`${import.meta.env.BASE_URL}family-guide-logo.png`}
+          alt="Multilingual Learner Family Guide"
+          className="family-guide-logo-mark"
         />
-        <p className="font-semibold text-base hidden sm:block tracking-tight text-foreground">
+        <p className="family-guide-wordmark">
           {t.appTitle}
         </p>
       </div>
@@ -57,7 +57,7 @@ export function Navbar({
             className="min-h-11 min-w-11 flex items-center justify-center gap-2 rounded-[var(--radius-control)] border border-border bg-card px-3 sm:px-4 py-2 text-sm font-semibold text-foreground [box-shadow:var(--shadow-control)] transition-colors hover:bg-secondary"
           >
             <Printer className="w-4 h-4" aria-hidden="true" />
-            <span className="hidden sm:inline">{t.printButton}</span>
+            <span className="hidden md:inline">{t.printButton}</span>
           </button>
         )}
       </div>

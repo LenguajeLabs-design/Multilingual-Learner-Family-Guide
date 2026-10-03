@@ -2,7 +2,7 @@
 
 @theme inline {
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif;
+  --font-display: Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK KR", serif;
 
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
@@ -30,35 +30,35 @@
 }
 
 :root {
-  --background: 45 18% 97%;
-  --foreground: 222 32% 13%;
+  --background: 39 43% 96%;
+  --foreground: 220 42% 16%;
 
-  --primary: 223 48% 21%;
+  --primary: 217 55% 23%;
   --primary-foreground: 0 0% 100%;
 
-  --secondary: 220 20% 95%;
-  --secondary-foreground: 223 48% 21%;
+  --secondary: 38 29% 92%;
+  --secondary-foreground: 217 55% 23%;
 
-  --muted: 40 12% 93%;
-  --muted-foreground: 220 9% 42%;
+  --muted: 38 26% 92%;
+  --muted-foreground: 218 15% 40%;
 
-  --accent: 355 55% 46%;
+  --accent: 15 48% 48%;
   --accent-foreground: 0 0% 100%;
 
-  --border: 220 14% 89%;
-  --input: 220 16% 93%;
-  --ring: 223 48% 30%;
+  --border: 35 22% 85%;
+  --input: 37 26% 91%;
+  --ring: 217 55% 31%;
 
-  --card: 0 0% 100%;
+  --card: 43 62% 99%;
   --card-foreground: 222 32% 13%;
-  --surface: 0 0% 100%;
-  --surface-muted: 220 20% 97%;
+  --surface: 43 62% 99%;
+  --surface-muted: 38 32% 94%;
 
   --radius-control: 0.875rem;
-  --radius-card: 1.25rem;
-  --radius-panel: 1.75rem;
-  --shadow-soft: 0 16px 45px rgba(20, 37, 80, 0.07);
-  --shadow-control: 0 1px 2px rgba(20, 37, 80, 0.05);
+  --radius-card: 1.125rem;
+  --radius-panel: 1.5rem;
+  --shadow-soft: 0 18px 48px rgba(26, 39, 62, 0.065);
+  --shadow-control: 0 1px 2px rgba(26, 39, 62, 0.055);
 }
 
 @layer base {
@@ -84,19 +84,19 @@
   }
   h1 {
     font-family: var(--font-display);
-    font-weight: 750;
-    letter-spacing: -0.035em;
+    font-weight: 700;
+    letter-spacing: -0.04em;
     color: hsl(var(--foreground));
   }
   h2 {
     font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-weight: 650;
+    letter-spacing: -0.025em;
     color: hsl(var(--foreground));
   }
   h3 {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 650;
     letter-spacing: -0.02em;
     color: hsl(var(--foreground));
   }
@@ -110,6 +110,205 @@
     font-family: var(--font-display);
     font-weight: 600;
     color: hsl(var(--foreground));
+  }
+}
+
+.family-guide-shell {
+  background:
+    radial-gradient(ellipse at 2% 18%, rgba(212, 152, 124, 0.12), transparent 27rem),
+    radial-gradient(ellipse at 98% 37%, rgba(125, 153, 119, 0.11), transparent 31rem),
+    hsl(var(--background));
+}
+
+.family-guide-logo-mark {
+  width: 5rem;
+  height: 3.5rem;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+.family-guide-wordmark {
+  display: block;
+  color: hsl(var(--foreground));
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.family-guide-hero {
+  width: 100%;
+}
+
+.family-guide-title {
+  line-height: 0.99;
+}
+
+.family-guide-subtitle {
+  color: hsl(var(--muted-foreground));
+}
+
+.family-empty-state {
+  background: rgba(255, 253, 248, 0.72);
+  border-color: hsl(35 22% 82% / 0.8);
+}
+
+.family-support-panel {
+  --support-panel-surface: 38 32% 94%;
+  --support-panel-border: 35 22% 85%;
+  --support-panel-accent: 217 35% 43%;
+  border: 1px solid hsl(var(--support-panel-border));
+  border-top: 3px solid hsl(var(--support-panel-accent));
+  background: hsl(var(--support-panel-surface));
+}
+
+.family-support-panel--school {
+  --support-panel-surface: 198 32% 96%;
+  --support-panel-border: 198 22% 86%;
+  --support-panel-accent: 199 26% 39%;
+}
+
+.family-support-panel--home {
+  --support-panel-surface: 25 44% 96%;
+  --support-panel-border: 24 29% 86%;
+  --support-panel-accent: 18 42% 43%;
+}
+
+.family-support-panel__icon {
+  background: hsl(var(--support-panel-accent) / 0.1);
+}
+
+.family-support-panel__symbol,
+.family-support-panel__bullet {
+  color: hsl(var(--support-panel-accent));
+}
+
+.family-support-panel__number {
+  background: hsl(var(--support-panel-accent));
+}
+
+.family-support-panel__accordion {
+  border-color: hsl(var(--support-panel-border));
+}
+
+.family-support-panel__item {
+  border-color: hsl(var(--support-panel-border));
+}
+
+.family-level-card {
+  --level-card-bg: #fae8e2;
+  --level-card-wave: #edc8bb;
+  --level-card-border: #e0b7a8;
+  --level-card-ink: #985641;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-color: var(--level-card-border);
+  background: var(--level-card-bg);
+  box-shadow: none;
+  color: var(--level-card-ink);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.family-level-card::before {
+  position: absolute;
+  z-index: -1;
+  right: -7%;
+  bottom: -25%;
+  left: -7%;
+  height: 50%;
+  border-radius: 48% 52% 0 0 / 29% 35% 0 0;
+  background: var(--level-card-wave);
+  content: "";
+  transform: rotate(-2deg);
+}
+
+.family-level-number {
+  font-family: var(--font-display);
+}
+
+.family-level-card > span {
+  position: relative;
+  z-index: 1;
+}
+
+.family-level-card[data-level-id="2"] {
+  --level-card-bg: #f8efdf;
+  --level-card-wave: #ead7b0;
+  --level-card-border: #deca9c;
+  --level-card-ink: #91661f;
+}
+
+.family-level-card[data-level-id="3"] {
+  --level-card-bg: #eef0e1;
+  --level-card-wave: #d2d9b7;
+  --level-card-border: #c3cb9d;
+  --level-card-ink: #566344;
+}
+
+.family-level-card[data-level-id="4"] {
+  --level-card-bg: #e8eff2;
+  --level-card-wave: #c4d8e0;
+  --level-card-border: #b2cbd5;
+  --level-card-ink: #456b81;
+}
+
+.family-level-card[data-level-id="5"] {
+  --level-card-bg: #eeebf3;
+  --level-card-wave: #d6d0e5;
+  --level-card-border: #c8bfdc;
+  --level-card-ink: #655a7f;
+}
+
+.family-level-card[data-level-id="6"] {
+  --level-card-bg: #e4efea;
+  --level-card-wave: #c1dbd0;
+  --level-card-border: #b1d0c3;
+  --level-card-ink: #427468;
+}
+
+.family-level-card[aria-pressed="true"] {
+  border-width: 2px;
+  border-color: var(--level-card-ink);
+  box-shadow: 0 0 0 3px rgba(28, 47, 73, 0.11), var(--shadow-soft);
+}
+
+@media (hover: hover) {
+  .family-level-card:hover {
+    border-color: var(--level-card-ink);
+    box-shadow: 0 10px 24px rgba(31, 43, 61, 0.09);
+  }
+}
+
+.family-footer-logo {
+  width: 4rem;
+  height: 2.75rem;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+@media (max-width: 28rem) {
+  .family-guide-wordmark {
+    display: none;
+  }
+}
+
+@media (min-width: 48rem) {
+  .family-guide-logo-mark {
+    width: 5.5rem;
+    height: 3.75rem;
+  }
+
+  .family-guide-wordmark {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 80rem) {
+  .family-guide-wordmark {
+    font-size: 1.25rem;
   }
 }
 
@@ -164,6 +363,9 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .family-level-card::before {
+    transform: none;
   }
 }
 

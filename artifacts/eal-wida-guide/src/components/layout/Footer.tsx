@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 
 export function Footer({ t }: { t: any }) {
-  const logoSrc = `${import.meta.env.BASE_URL}logo-icon.svg`;
+  const logoSrc = `${import.meta.env.BASE_URL}family-guide-logo.png`;
 
   return (
     <footer className="bg-surface-muted py-10 px-4 mt-auto border-t border-border text-sm text-muted-foreground print-only:mt-8 print-only:bg-white print-only:border-t-0">
@@ -17,8 +17,8 @@ export function Footer({ t }: { t: any }) {
         <div className="flex items-center gap-4">
           <img
             src={logoSrc}
-            alt="My Multilingual Family"
-            className="w-10 h-10 rounded-[var(--radius-control)] [box-shadow:var(--shadow-control)] flex-shrink-0"
+            alt="Multilingual Learner Family Guide"
+            className="family-footer-logo"
           />
           <div className="text-left leading-snug">
             <p className="font-semibold text-foreground/85">Created by Federico Orozco</p>

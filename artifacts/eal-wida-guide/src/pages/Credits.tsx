@@ -13,7 +13,7 @@ export default function Credits() {
             <BookOpen className="w-5 h-5" />
           </div>
           <p className="font-semibold text-base hidden sm:block normal-case tracking-wide" style={{ color: "#142550" }}>
-            Multilingual Learner Family Guide
+            My Multilingual Family
           </p>
         </div>
         <Link
@@ -41,7 +41,7 @@ export default function Credits() {
             About &amp; Credits
           </h1>
           <p className="text-slate-500 text-sm uppercase tracking-widest font-semibold">
-            Multilingual Learner Family Guide
+            My Multilingual Family
           </p>
         </div>
 

@@ -70,7 +70,7 @@ export default function References() {
             className="font-semibold text-base hidden sm:block normal-case tracking-wide"
             style={{ color: "#142550" }}
           >
-            Multilingual Learner Family Guide
+            My Multilingual Family
           </p>
         </div>
         <Link

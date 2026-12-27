@@ -21,11 +21,11 @@ export function Navbar({
       <div className="flex items-center gap-3 min-w-0">
         <img
           src={`${import.meta.env.BASE_URL}family-guide-logo.png`}
-          alt="Multilingual Learner Family Guide"
+          alt="My Multilingual Family"
           className="family-guide-logo-mark"
         />
         <p className="family-guide-wordmark">
-          {t.appTitle}
+          My Multilingual Family
         </p>
       </div>
       

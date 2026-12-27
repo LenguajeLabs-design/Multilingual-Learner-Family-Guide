@@ -17,17 +17,17 @@ export function Footer({ t }: { t: any }) {
         <div className="flex items-center gap-4">
           <img
             src={logoSrc}
-            alt="Multilingual Learner Family Guide"
+            alt="My Multilingual Family"
             className="family-footer-logo"
           />
           <div className="text-left leading-snug">
             <p className="font-semibold text-foreground/85">Created by Federico Orozco</p>
             <p className="text-xs text-muted-foreground">EAL Educator | AI &amp; Multilingual Learning Innovation</p>
             <a
-              href="mailto:forozc1@gmail.com"
+              href="mailto:hello@federicoorozco.co"
               className="text-xs text-muted-foreground hover:text-foreground transition-colors"
             >
-              forozc1@gmail.com
+              hello@federicoorozco.co
             </a>
           </div>
         </div>

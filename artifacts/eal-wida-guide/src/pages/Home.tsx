@@ -31,7 +31,7 @@ export default function Home() {
     };
 
     document.documentElement.lang = documentLanguages[lang] ?? "en";
-    document.title = t.appTitle;
+    document.title = `My Multilingual Family · ${t.appTitle}`;
   }, [lang, t.appTitle]);
 
   const handlePrint = () => {

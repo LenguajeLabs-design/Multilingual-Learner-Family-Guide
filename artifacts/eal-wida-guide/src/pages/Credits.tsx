@@ -65,7 +65,7 @@ export default function Credits() {
             >
               Creator
             </h2>
-            <p className="font-bold text-lg" style={{ color: "#142550" }}>Federico Orozco</p>
+            <p className="font-bold text-lg" style={{ color: "#142550" }}><a href="https://federicoorozco.co/" className="underline underline-offset-4">Federico Orozco</a></p>
             <p className="text-slate-500 text-sm mt-1">&copy; 2026 Federico Orozco. All rights reserved.</p>
           </div>
 

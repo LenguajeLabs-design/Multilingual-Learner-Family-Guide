@@ -21,7 +21,7 @@ export function Footer({ t }: { t: any }) {
             className="family-footer-logo"
           />
           <div className="text-left leading-snug">
-            <p className="font-semibold text-foreground/85">Created by Federico Orozco</p>
+            <p className="font-semibold text-foreground/85">Created by <a href="https://federicoorozco.co/" className="underline underline-offset-2 hover:text-foreground transition-colors">Federico Orozco</a></p>
             <p className="text-xs text-muted-foreground">EAL Educator | AI &amp; Multilingual Learning Innovation</p>
             <a
               href="mailto:hello@federicoorozco.co"

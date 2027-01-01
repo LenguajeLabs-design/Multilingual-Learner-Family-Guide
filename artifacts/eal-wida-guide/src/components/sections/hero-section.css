@@ -1,0 +1,190 @@
+/* Welcome: a house greets each family, and its letters drift up when they answer. */
+.family-guide-hero {
+  --level-1: #985641;
+  --level-2: #91661f;
+  --level-3: #566344;
+  --level-4: #456b81;
+  --level-5: #655a7f;
+  --level-6: #427468;
+}
+
+.hero-settle {
+  animation: hero-settle 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--wait, 0s) - var(--page-elapsed, 0ms));
+}
+
+/* Korean breaks between words, not inside them. */
+:lang(ko) .hero-settle { word-break: keep-all; }
+
+.welcome {
+  position: relative;
+  margin-top: 1.75rem;
+}
+.welcome__greetings {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem 0.6rem;
+}
+.welcome__greetings button {
+  position: relative;
+  min-height: 2.75rem;
+  padding: 0.35rem 1.1rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 1.4rem;
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  font-size: 1.0625rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: var(--shadow-control);
+  transform-origin: 50% 120%;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+  animation: greeting-pop 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+  animation-delay: calc(0.35s + var(--i) * 0.12s - var(--page-elapsed, 0ms));
+}
+/* The speech bubble's tail. */
+.welcome__greetings button::after {
+  position: absolute;
+  bottom: -6px;
+  left: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  border: solid hsl(var(--border));
+  border-width: 0 1px 1px 0;
+  border-bottom-right-radius: 3px;
+  background: inherit;
+  content: "";
+  transform: rotate(45deg);
+  transition: border-color 0.2s ease;
+}
+.welcome__greetings button:hover,
+.welcome__greetings button:hover::after {
+  border-color: hsl(var(--primary));
+}
+.welcome__greetings button[aria-pressed="true"] {
+  border-color: hsl(var(--primary));
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+.welcome__greetings button[aria-pressed="true"]::after {
+  border-color: hsl(var(--primary));
+}
+
+.welcome__scene {
+  position: relative;
+  height: 8.25rem;
+  margin: -0.5rem -1rem -1.25rem;
+  -webkit-mask-image: linear-gradient(#000 78%, transparent);
+  mask-image: linear-gradient(#000 78%, transparent);
+}
+.welcome__scene .hill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 72%;
+  animation: hill-rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--wait, 0s) - var(--page-elapsed, 0ms));
+}
+.hill--back { fill: #d3e2e7; }
+.hill--middle { --wait: 0.12s; fill: #d9dfc2; }
+.hill--front { --wait: 0.24s; fill: #ebe3cf; }
+
+.welcome__house {
+  position: absolute;
+  bottom: 19%;
+  left: 50%;
+  width: 8rem;
+  margin-left: -4rem;
+  overflow: visible;
+  animation: hill-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(0.12s - var(--page-elapsed, 0ms));
+}
+.welcome__house .house,
+.welcome__house .cover { fill: hsl(var(--primary)); }
+.welcome__house .door { fill: #ffe2a3; }
+.welcome__house .page { stroke: hsl(var(--card)); stroke-width: 2; }
+.welcome__house .page--left { fill: #cf7f66; }
+.welcome__house .page--right { fill: #85a183; }
+
+.welcome__letters span {
+  position: absolute;
+  bottom: 42%;
+  left: calc(50% + 1.6rem);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0;
+  animation: letter-rise 2.6s cubic-bezier(0.3, 0.4, 0.4, 1);
+  animation-delay: calc(var(--wait) - var(--page-elapsed, 0ms));
+}
+
+@media (min-width: 40rem) {
+  .welcome__scene { margin-inline: -1.5rem; }
+}
+@media (min-width: 64rem) {
+  .welcome { margin-top: 2.5rem; }
+  .welcome__greetings { gap: 0.9rem; }
+  .welcome__greetings button { font-size: 1.1875rem; padding-inline: 1.35rem; min-height: 3rem; }
+  /* One row, curving over the house like a conversation. */
+  .welcome__greetings button { top: calc((var(--i) - 3) * (var(--i) - 3) * 0.24rem); }
+  .welcome__greetings button:nth-child(-n + 3)::after { left: 68%; }
+  .welcome__greetings button:nth-child(n + 5)::after { left: 24%; }
+  .welcome__scene {
+    height: 11.5rem;
+    margin: -0.75rem 0 -2rem;
+    -webkit-mask-image: linear-gradient(#000 78%, transparent), linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+    mask-image: linear-gradient(#000 78%, transparent), linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  .welcome__house { width: 10.5rem; margin-left: -5.25rem; }
+  .welcome__letters span { font-size: 2rem; }
+}
+
+/* Level cards: the hills carry on into the cards, and swell in the chosen one. */
+.family-level-card::before {
+  transition: height 0.6s cubic-bezier(0.3, 1.3, 0.5, 1);
+  animation: card-hill-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--card, 0) * 0.09s);
+}
+/* High enough to clear the number, so nothing crosses it. */
+.family-level-card[aria-pressed="true"]::before { height: 116%; }
+
+@keyframes hero-settle {
+  from { opacity: 0; transform: translateY(0.5rem); }
+}
+@keyframes greeting-pop {
+  from { opacity: 0; transform: scale(0.4); }
+}
+@keyframes hill-rise {
+  from { opacity: 0; transform: translateY(45%); }
+}
+@keyframes card-hill-rise {
+  from { height: 0; }
+}
+@keyframes letter-rise {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  22% { opacity: 1; }
+  60% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--drift), -6.5rem) rotate(8deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-settle,
+  .welcome__greetings button,
+  .welcome__scene .hill,
+  .welcome__house,
+  .welcome__letters span,
+  .family-level-card::before {
+    animation: none;
+  }
+}

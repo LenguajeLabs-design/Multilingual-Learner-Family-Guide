@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { HeroSection } from "@/components/sections/HeroSection";
 import { LevelSelector } from "@/components/sections/LevelSelector";
 import { LevelDetail } from "@/components/sections/LevelDetail";
 import { ProgressSection } from "@/components/sections/ProgressSection";
 
 import { getLevels, TRANSLATIONS } from "@/data/wida-content";
 import { StartHereAccordion } from "@/components/sections/StartHereAccordion";
-import { motion } from "framer-motion";
 
 export default function Home() {
   const [lang, setLang] = useState("en");
@@ -47,23 +47,7 @@ export default function Home() {
       
       <main id="main-content" tabIndex={-1} className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-14 flex flex-col gap-10 md:gap-14">
         {/* Hero Section */}
-        <section className="family-guide-hero text-center space-y-5 no-print">
-          <motion.h1 
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="family-guide-title text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-balance max-w-3xl mx-auto"
-          >
-            {t.appTitle}
-          </motion.h1>
-          <motion.p 
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.08 }}
-            className="family-guide-subtitle text-base sm:text-lg md:text-xl max-w-3xl mx-auto leading-relaxed text-balance"
-          >
-            {t.appSubtitle}
-          </motion.p>
-        </section>
+        <HeroSection lang={lang} setLang={setLang} t={t} />
 
         {/* Level Selector */}
         <section className="no-print w-full max-w-7xl mx-auto">

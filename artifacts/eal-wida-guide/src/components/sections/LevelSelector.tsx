@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { WIDALevel } from "@/data/wida-content";
 import { cn } from "@/lib/utils";
 import { motion, useReducedMotion } from "framer-motion";
@@ -14,6 +15,7 @@ export function LevelSelector({ levels, selectedId, onSelect, labelId }: { level
             type="button"
             key={level.id}
             data-level-id={level.id}
+            style={{ "--card": level.id - 1 } as CSSProperties}
             onClick={() => onSelect(level.id as 1|2|3|4|5|6)}
             aria-pressed={isSelected}
             aria-label={`${level.id}: ${level.name}`}
